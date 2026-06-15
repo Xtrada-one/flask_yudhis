@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px auto;
+            max-width: 800px;
+            padding: 20px;
+        }
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .full {
+            grid-column: 1 / -1;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .submit-btn {
+            grid-column: 2;
+            text-align: right;
+            margin-top: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #e2e6ea;
+        }
+        .result {
+            color: #d9534f;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Diabetes Prediction</h1>
+    
+    {% if prediction %}
+        <div class="result">Hasil prediksi: {{ prediction }}</div>
+    {% endif %}
+
+    <form action="/predict" method="post">
+        <div class="full">
+            <label for="model">Model</label>
+            <select name="model" id="model" required>
+                {% if model_names %}
+                    {% for m in model_names %}
+                        <option value="{{ m }}">{{ m }}</option>
+                    {% endfor %}
+                {% else %}
+                    <option value="Decision Tree">Decision Tree</option>
+                {% endif %}
+            </select>
+        </div>
+
+        <div>
+            <label for="Pregnancies">Pregnancies</label>
+            <input type="number" step="any" name="Pregnancies" id="Pregnancies" required>
+        </div>
+        <div>
+            <label for="Glucose">Glucose</label>
+            <input type="number" step="any" name="Glucose" id="Glucose" required>
+        </div>
+        <div>
+            <label for="BloodPressure">BloodPressure</label>
+            <input type="number" step="any" name="BloodPressure" id="BloodPressure" required>
+        </div>
+        <div>
+            <label for="SkinThickness">SkinThickness</label>
+            <input type="number" step="any" name="SkinThickness" id="SkinThickness" required>
+        </div>
+        <div>
+            <label for="Insulin">Insulin</label>
+            <input type="number" step="any" name="Insulin" id="Insulin" required>
+        </div>
+        <div>
+            <label for="BMI">BMI</label>
+            <input type="number" step="any" name="BMI" id="BMI" required>
+        </div>
+        <div>
+            <label for="DiabetesPedigreeFunction">DiabetesPedigreeFunction</label>
+            <input type="number" step="any" name="DiabetesPedigreeFunction" id="DiabetesPedigreeFunction" required>
+        </div>
+        <div>
+            <label for="Age">Age</label>
+            <input type="number" step="any" name="Age" id="Age" required>
+        </div>
+
+        <div class="submit-btn">
+            <button type="submit">Predict</button>
+        </div>
+    </form>
+</body>
+</html>
